@@ -1,5 +1,5 @@
 {
-  "name": "ustoz",
+  "name": "ustozferuz",
   "description": "A strict design teacher for AI agents: taste rules that remove the generated look, references-first method, icons, photos and Gemini image generation done right, web and dashboard standards, a 12-gate verification bar, a studio workflow that turns every correction into a rule, and slop-lint.",
   "owner": {
     "name": "Feruzbek Otaqulov (Dasta Creative)",
@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "ustoz",
+      "name": "ustozferuz",
       "description": "A strict design teacher for AI agents: taste rules that remove the generated look, references-first method, icons, photos and Gemini image generation done right, web and dashboard standards, a 12-gate verification bar, a studio workflow that turns every correction into a rule, and slop-lint.",
       "version": "0.1.0",
       "source": "./",

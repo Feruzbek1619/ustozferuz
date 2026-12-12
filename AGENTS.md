@@ -2,7 +2,7 @@
 
 Instructions for AI coding agents (Claude Code, Codex, Cursor, Gemini CLI and others) working **on** this repository or **using** its skills.
 
-## Using Ustoz in a project
+## Using UstozFeruz in a project
 
 - Skills are in `skills/<name>/SKILL.md`. Read the one that matches the task and load its `references/` only when needed.
 - New screen or redesign: `design-taste`. Icons, photos, 3D or generated images: `visual-assets`. Website, web app or dashboard: `web-and-dashboards`. Before saying "done" or when auditing: `agent-verification`. At the start of client or studio work and whenever the owner gives a correction: `studio-workflow`.

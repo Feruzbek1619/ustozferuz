@@ -1,10 +1,10 @@
 # Acknowledgments
 
-Ustoz is written from the author's own studio rules and from corrections made on real client and product work: about 160 working sessions, 17 projects and the instruction files written for them. It also learned from design skills and guides by other people that the studio used in that work. Their ideas were studied, rewritten in our own words and adjusted to the studio's rules; where a rule of ours disagrees with a source, ours wins and the source is not to blame. No text was copied.
+UstozFeruz is written from the author's own studio rules and from corrections made on real client and product work: about 160 working sessions, 17 projects and the instruction files written for them. It also learned from design skills and guides by other people that the studio used in that work. Their ideas were studied, rewritten in our own words and adjusted to the studio's rules; where a rule of ours disagrees with a source, ours wins and the source is not to blame. No text was copied.
 
 ## Skills used in the studio's work
 
-| Source | Author | Licence | What Ustoz learned from it |
+| Source | Author | Licence | What UstozFeruz learned from it |
 |---|---|---|---|
 | [unslop](https://heydamir.design/unslop) | Damir Sokolovsky (@heydamir) | CC BY 4.0 | Five-line direction, quiet frame with rich content, ordered clean-up passes, navigation density, hairline borders, nested radii, chart hierarchy, copy clean-up. Adapted, not copied; changes were made. |
 | [VectorLab UI/UX skills](https://github.com/VectorLabAU/skills) | VectorLab | MIT | Table and list text sizes, lists as visible surfaces, the 60/30/10 colour budget on screenshots, task length deciding the container, destructive confirmations, loader timing, form validation timing, motion tokens. |

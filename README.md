@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/social-preview.png" alt="Ustoz" width="720">
+  <img src="assets/social-preview.png" alt="UstozFeruz" width="720">
 </p>
 
 <p align="center">
@@ -16,15 +16,15 @@
 
 ---
 
-*Ustoz* means "teacher" in Uzbek. AI agents produce interfaces fast, and you can recognise them from across the room: purple-to-cyan gradients, one gradient word in the headline, emoji icons, three identical glass cards, "Oops! Something went wrong". Then they say "done" without opening a browser.
+*Ustoz* means "teacher" in Uzbek, and Feruz is the author: UstozFeruz is the teacher every agent in the studio was missing. AI agents produce interfaces fast, and you can recognise them from across the room: purple-to-cyan gradients, one gradient word in the headline, emoji icons, three identical glass cards, "Oops! Something went wrong". Then they say "done" without opening a browser.
 
-Ustoz is the written standard of a design studio that ships client websites, dashboards, mobile apps and games, turned into skills an agent follows and a checker it runs. It was distilled from about 160 real working sessions and 17 projects: every correction the owner had to repeat became a rule. The bar: **a stranger must not be able to tell the interface was generated.**
+UstozFeruz is the written standard of a design studio that ships client websites, dashboards, mobile apps and games, turned into skills an agent follows and a checker it runs. It was distilled from about 160 real working sessions and 17 projects: every correction the owner had to repeat became a rule. The bar: **a stranger must not be able to tell the interface was generated.**
 
 ## Before and after
 
-The same product idea built the typical generated way, and the way Ustoz asks for:
+The same product idea built the typical generated way, and the way UstozFeruz asks for:
 
-| Typical generated screen | With Ustoz |
+| Typical generated screen | With UstozFeruz |
 |---|---|
 | <img src="assets/before.png" alt="Generated look: purple gradient, emoji, glass cards" width="420"> | <img src="assets/after.png" alt="Invoices dashboard with real data and one main action" width="420"> |
 | `slop_lint.py`: **20 errors, 4 warnings** | `slop_lint.py`: **0 errors, 0 warnings** |
@@ -36,8 +36,8 @@ Both pages are in [`examples/`](examples/). They are hand-made to show the diffe
 **Claude Code** (plugin):
 
 ```
-/plugin marketplace add Feruzbek1619/ustoz
-/plugin install ustoz@ustoz
+/plugin marketplace add Feruzbek1619/ustozferuz
+/plugin install ustozferuz@ustozferuz
 ```
 
 **Any other agent** (Codex, Cursor, Gemini CLI): clone the repo and point the agent to [`AGENTS.md`](AGENTS.md), or copy the folders from `skills/`.
@@ -45,7 +45,7 @@ Both pages are in [`examples/`](examples/). They are hand-made to show the diffe
 **Only the checker:** it is one file with no dependencies.
 
 ```bash
-curl -O https://raw.githubusercontent.com/Feruzbek1619/ustoz/main/skills/agent-verification/scripts/slop_lint.py
+curl -O https://raw.githubusercontent.com/Feruzbek1619/ustozferuz/main/skills/agent-verification/scripts/slop_lint.py
 python3 slop_lint.py src/
 ```
 
@@ -85,7 +85,7 @@ Use it in CI:
 
 ## Rules the kit is built on
 
-- **The project's design system wins.** Ustoz never invents a competing palette.
+- **The project's design system wins.** UstozFeruz never invents a competing palette.
 - **References before drawing.** Real shipped screens first; copy the structure exactly, swap the content, prove it side by side.
 - **Real assets.** The owner's photos, logo and icon set; generated images in one style; never a placeholder or an object drawn in code.
 - **Unhappy states first.** Loading, empty, error, overflow, then the happy path.
