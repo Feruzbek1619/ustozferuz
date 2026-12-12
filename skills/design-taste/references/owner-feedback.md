@@ -119,3 +119,12 @@ Every rule below came from a correction a studio owner gave on a real screen, re
 - A demo fallback flashed wrong numbers before real data arrived: no mock data over a real backend; show a skeleton, then an error.
 - UI behaviour was decided by a translated string and broke in the second language: branch on machine codes, never on text.
 - A fix in one place broke two others: read related files first, verify the repro flow plus one neighbouring flow.
+
+## Share a correction you keep repeating
+
+If you keep telling your agent the same thing about design ("stop putting an icon on every line", "use the reference, do not invent"), open a pull request that adds a row to the contributor table below. Keep it generic: no client names, no screenshots of private work, no real project data. House style: plain hyphens, no emoji, no em or en dashes. Say how often you have given the correction, in the same words the tables above use (very often, often, several), and write the rule the correction became in one short sentence. One correction per pull request. Rows already in the tables above need no duplicate.
+
+| What you said | Seen | Rule |
+|---|---|---|
+| "Stop making three identical cards" | often | Three identical cards are a default, not a design. Vary the format to fit the content: a table, a split row, inline metrics, or one statement plus a list. |
+| "Why is one word in the headline a different colour?" | often | Build hierarchy with size and weight, at least a 1.5x jump. One coloured or gradient word in a headline is a generated look, unless the brand asks for it. |
