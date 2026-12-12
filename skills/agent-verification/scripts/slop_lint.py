@@ -125,6 +125,115 @@ ICON_LIBS = {
 FONT_FAMILY_RE = re.compile(r"font-family:\s*['\"]?([A-Za-z][\w ]+?)['\"]?\s*[,;}]|fontFamily:\s*['\"]([A-Za-z][\w ]+?)['\"]")
 GENERIC_FONTS = {"inherit", "sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif", "ui-monospace", "var", "initial"}
 
+# icon-every-row: five or more sibling rows in one list, each starting with an icon.
+_TAG_RE = re.compile(r"<([A-Za-z][\w.:-]*)((?:[^>\"']|\"[^\"]*\"|'[^']*'|\{[^}]*\})*?)(/?)>", re.DOTALL)
+_ICON_SRC_RE = re.compile(r"lucide|heroicons|icons-material|react-icons|phosphor|tabler|iconsax|feather|remixicon")
+_ROW_COMPONENT_RE = re.compile(r"Row|Item|Feature|Entry|Option")
+
+
+def _imported_icon_names(text: str) -> set[str]:
+    names: set[str] = set()
+    for m in re.finditer(r"import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['\"]([^'\"]+)['\"]", text, re.DOTALL):
+        if not _ICON_SRC_RE.search(m.group(2)):
+            continue
+        for part in m.group(1).split(","):
+            local = part.split(" as ")[-1].strip()
+            if local:
+                names.add(local)
+    return names
+
+
+def _starts_with_icon(fragment: str, icon_names: set[str]) -> bool:
+    s = fragment.strip()
+    if s.startswith("{"):
+        s = s[1:].lstrip()
+    for _ in range(4):
+        m = _TAG_RE.match(s)
+        if not m:
+            return False
+        tag, attrs, self_closing = m.group(1), m.group(2), m.group(3) == "/"
+        low = tag.lower()
+        attr_low = attrs.lower()
+        if low == "svg" or low.endswith("-icon") or ("." in tag and low.rsplit(".", 1)[-1] == "icon"):
+            return True
+        if low == "img":
+            return "icon" in attr_low
+        if low == "i":
+            return any(k in attr_low for k in ("fa-", "ri-", "icon", "material", "lucide"))
+        if low == "span" and ("material-symbols" in attr_low or "material-icons" in attr_low
+                              or re.search(r"\bicon\b", attr_low)):
+            return True
+        if tag in icon_names or "icon" in low:
+            return True
+        if tag[0].isupper() and self_closing and not re.search(r"\b(src|alt)\s*=|avatar|photo|image|thumb|logo", attrs, re.IGNORECASE):
+            return True
+        if low in ("span", "div"):
+            s = s[m.end():].lstrip()
+            continue
+        return False
+    return False
+
+
+def _same_block(text: str, start: int, end: int) -> bool:
+    gap = text[start:end]
+    return re.fullmatch(r"(?:\s|\{/\*.*?\*/\})*", gap, re.DOTALL) is not None
+
+
+def _icon_every_row_findings(path: str, text: str, lines: list[str]) -> list[Finding]:
+    icon_names = _imported_icon_names(text)
+    out: list[Finding] = []
+    reported: set[int] = set()
+
+    def warn(pos: int, count: int) -> None:
+        line_no = text.count("\n", 0, pos) + 1
+        if line_no in reported or (line_no <= len(lines) and IGNORE_MARK in lines[line_no - 1]):
+            return
+        reported.add(line_no)
+        out.append(Finding(path, line_no, "WARN", "icon-every-row",
+                           f"icon at the start of every row in a list of {count}; "
+                           "keep icons only where they help recognition"))
+
+    rows = list(re.finditer(r"<li\b(?:[^>\"']|\"[^\"]*\"|'[^']*'|\{[^}]*\})*?>(.*?)</li\s*>", text, re.DOTALL | re.IGNORECASE))
+    groups: list[list[re.Match]] = []
+    for m in rows:
+        if groups and _same_block(text, groups[-1][-1].end(), m.start()):
+            groups[-1].append(m)
+        else:
+            groups.append([m])
+    for group in groups:
+        if len(group) >= 5 and all(_starts_with_icon(m.group(1), icon_names) for m in group):
+            warn(group[0].start(), len(group))
+
+    for name in sorted(set(re.findall(r"<([A-Z][A-Za-z0-9_]*)", text))):
+        if not _ROW_COMPONENT_RE.search(name) or "icon" in name.lower():
+            continue
+        occ: list[tuple[int, int, bool]] = []
+        for m in re.finditer(rf"<{re.escape(name)}\b((?:[^>\"']|\"[^\"]*\"|'[^']*'|\{{[^}}]*\}})*?)(/?)>", text, re.DOTALL):
+            end, inner = m.end(), ""
+            if m.group(2) != "/":
+                close = re.search(rf"</{re.escape(name)}\s*>", text[m.end():])
+                if not close:
+                    continue
+                inner = text[m.end():m.end() + close.start()]
+                end = m.end() + close.end()
+            has_icon_prop = re.search(r"(?i)[a-z0-9_-]*icon[a-z0-9_-]*\s*=", m.group(1)) is not None
+            occ.append((m.start(), end, has_icon_prop or _starts_with_icon(inner, icon_names)))
+        run: list[tuple[int, int, bool]] = []
+        runs: list[list[tuple[int, int, bool]]] = []
+        for item in occ:
+            if run and _same_block(text, run[-1][1], item[0]):
+                run.append(item)
+            else:
+                if run:
+                    runs.append(run)
+                run = [item]
+        if run:
+            runs.append(run)
+        for run in runs:
+            if len(run) >= 5 and all(item[2] for item in run):
+                warn(run[0][0], len(run))
+    return out
+
 
 def check_text(path: str, text: str) -> list[Finding]:
     out: list[Finding] = []
@@ -178,6 +287,7 @@ def check_text(path: str, text: str) -> list[Finding]:
     if len(font_sizes) > 8:
         out.append(Finding(path, 1, "WARN", "type-scale",
                            f"{len(font_sizes)} different font sizes in one file; keep a scale of 6 to 8"))
+    out.extend(_icon_every_row_findings(path, text, lines))
     return out
 
 
@@ -220,7 +330,8 @@ def all_codes() -> list[tuple[str, str, str]]:
     rules += [(c, lvl, msg) for c, lvl, _, msg in LINE_RULES]
     rules += [("off-grid", "WARN", "arbitrary spacing off the 4 px grid"), ("tiny-text", "ERROR", "text below 12 px"),
               ("default-combo", "WARN", "cream and terracotta model default"), ("type-scale", "WARN", "more than 8 font sizes"),
-              ("icon-mix", "ERROR", "icons from more than one icon set"), ("font-mix", "WARN", "more than 2 font families")]
+              ("icon-mix", "ERROR", "icons from more than one icon set"), ("font-mix", "WARN", "more than 2 font families"),
+              ("icon-every-row", "WARN", "icon at the start of every row in a list of five or more")]
     seen, out = set(), []
     for r in rules:
         if r[0] not in seen:

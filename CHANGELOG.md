@@ -4,6 +4,7 @@
 
 - Russian translation of the `design-taste` skill in `skills/design-taste/SKILL.ru.md`.
 - `design-taste/references/owner-feedback.md`: a "Share a correction you keep repeating" section inviting contributors to add a generic row, with two contributor rows for identical card rows and a coloured word in a headline.
+- `slop_lint.py`: new `icon-every-row` warning for an icon at the start of every row in a list of five or more (30 rules).
 
 ## 0.1.0 - 2026-12-12
 
