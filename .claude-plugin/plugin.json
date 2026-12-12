@@ -1,0 +1,13 @@
+{
+  "name": "ustoz",
+  "version": "0.1.0",
+  "description": "A strict design teacher for AI agents: taste rules that remove the generated look, web and dashboard standards, a 12-gate verification bar, and slop-lint, a checker that finds AI-slop patterns in code.",
+  "author": {
+    "name": "Feruzbek Otaqulov (Dasta Creative)",
+    "url": "https://github.com/Feruzbek1619"
+  },
+  "homepage": "https://github.com/Feruzbek1619/ustoz",
+  "repository": "https://github.com/Feruzbek1619/ustoz",
+  "license": "MIT",
+  "keywords": ["design", "ui", "ux", "frontend", "dashboard", "anti-slop", "design-review", "lint", "agent-skills"]
+}

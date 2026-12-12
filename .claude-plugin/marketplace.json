@@ -1,0 +1,20 @@
+{
+  "name": "ustoz",
+  "description": "Marketplace for Ustoz - design taste, web standards and verification for AI agents",
+  "owner": {
+    "name": "Feruzbek Otaqulov (Dasta Creative)",
+    "url": "https://github.com/Feruzbek1619"
+  },
+  "plugins": [
+    {
+      "name": "ustoz",
+      "description": "Design taste without the generated look, web and dashboard standards, a 12-gate verification bar and slop-lint.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Feruzbek Otaqulov (Dasta Creative)",
+        "url": "https://github.com/Feruzbek1619"
+      }
+    }
+  ]
+}

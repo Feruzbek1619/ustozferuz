@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Before</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0b0f;color:#fff;font-family:Inter,sans-serif;overflow:hidden;width:1280px;height:800px}
+.blob{position:absolute;width:520px;height:520px;border-radius:50%;background:#8b5cf6;filter:blur(120px);opacity:.55;top:-160px;left:-120px}
+.blob2{position:absolute;width:480px;height:480px;border-radius:50%;background:#06b6d4;filter:blur(120px);opacity:.45;top:200px;right:-100px}
+.wrap{position:relative;z-index: 9999;text-align:center;padding:72px 80px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:11px;color:#a5b4fc}
+h1{font-size:64px;font-weight:800;margin:18px 0 12px;line-height:1.05}
+.grad{background:linear-gradient(90deg,#a855f7,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#cbd5e1;margin:0 auto;max-width:640px}
+.cta{margin-top:28px;display:inline-block;padding:14px 30px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:600;transition: all .3s;box-shadow:0 0 40px #8b5cf6}
+.cards{display:flex;gap:20px;justify-content:center;margin-top:44px}
+.card{width:300px;padding:22px;border-radius:20px;background:rgba(255,255,255,.07);backdrop-filter: blur(24px);border:1px solid rgba(255,255,255,.15);text-align:left}
+.card .i{font-size:28px}.card h3{margin:10px 0 6px;font-size:18px}.card p{margin:0;color:#94a3b8;font-size:14px}
+.toast{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.08);padding:10px 16px;border-radius:12px;font-size:10px;color:#fca5a5}
+.toast button{margin-left:10px;font-size:10px}
+</style></head><body>
+<div class="blob"></div><div class="blob2"></div>
+<div class="wrap">
+  <div class="eyebrow">✨ The future of finance</div>
+  <h1>Supercharge your <span class="grad">invoicing</span> 🚀</h1>
+  <p class="lead">Unlock the power of AI — seamlessly manage invoices, payments and clients in one place.</p>
+  <a class="cta">Get started →</a>
+  <div class="cards">
+    <div class="card"><div class="i">⚡</div><h3>Lightning fast</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+    <div class="card"><div class="i">🔒</div><h3>Secure by default</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+    <div class="card"><div class="i">🤖</div><h3>AI powered</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+  </div>
+</div>
+<div class="toast">Oops! Something went wrong <button>OK</button></div>
+</body></html>

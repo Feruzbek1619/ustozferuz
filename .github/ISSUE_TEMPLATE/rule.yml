@@ -1,0 +1,24 @@
+name: New rule or number
+description: Propose a rule, threshold or checklist item that you have verified in a shipped product
+labels: ["rule"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: "design-taste"
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule, in one or two sentences
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A shipped product, before and after screenshots, an accessibility or platform guideline link, or measured numbers. Rules without evidence are not merged.
+    validations:
+      required: true
