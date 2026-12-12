@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `slop_lint.py`: new `icon-every-row` warning for an icon at the start of every row in a list of five or more (30 rules).
+
 ## 0.1.0 - 2026-12-12
 
 - Skills: `design-taste`, `visual-assets`, `web-and-dashboards`, `agent-verification`, `studio-workflow`.
