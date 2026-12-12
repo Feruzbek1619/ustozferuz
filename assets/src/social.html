@@ -1,19 +1,29 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;800&family=Noto+Sans+Mono:wght@500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;800&display=block" rel="stylesheet">
 <style>
 html,body{margin:0;width:1280px;height:640px;overflow:hidden}
-body{background:#1f4d40;color:#fff;font-family:Onest,sans-serif;
- background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px}
-.wrap{position:absolute;left:96px;top:96px;right:96px}
-.row{display:flex;align-items:center;gap:32px}
-h1{font-weight:800;font-size:120px;line-height:1;margin:0;letter-spacing:-3px}
-p{font-size:36px;font-weight:500;margin:36px 0 0;max-width:1040px;line-height:1.3;color:#dfeee8}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
-.chip{font-family:'Noto Sans Mono',monospace;font-size:22px;padding:10px 18px;border-radius:10px;background:rgba(0,0,0,.22)}
-</style></head><body><div class="wrap">
-<div class="row">
-<svg width="112" height="112" viewBox="0 0 100 100"><path d="M18 52 L40 74 L84 26" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="74" y="70" width="14" height="14" rx="3" fill="#f2c14e"/></svg>
-<h1>Ustoz</h1></div>
-<p>A strict design teacher for AI agents. No generated look, no "done" without a check.</p>
-<div class="chips"><span class="chip">design-taste</span><span class="chip">visual-assets</span><span class="chip">web-and-dashboards</span><span class="chip">agent-verification</span><span class="chip">studio-workflow</span><span class="chip">slop-lint</span></div>
-</div></body></html>
+body{font-family:Onest,sans-serif;color:#fff;background:#1f4d40 url(banner-bg.jpg) center/cover no-repeat}
+.left{position:absolute;left:80px;top:108px;width:520px}
+.kicker{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:12px;background:rgba(242,193,78,.16);color:#f2c14e;font-size:18px;font-weight:600}
+.kicker svg{width:20px;height:20px}
+h1{font-weight:800;font-size:120px;line-height:1;margin:24px 0 0;letter-spacing:-4px}
+p{font-size:26px;font-weight:500;margin:20px 0 0;line-height:1.3;color:#d6e8e0}
+.grid{display:grid;grid-template-columns:200px 200px;gap:12px 16px;margin-top:40px}
+.f{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:#f4f2ee}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(0,0,0,.2)}
+.ic svg{width:24px;height:24px}
+svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.y{color:#f2c14e}.m{color:#9fd8c2}.c{color:#f08a6b}.w{color:#f4f2ee}
+</style></head><body>
+<div class="left">
+  <div class="kicker"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M15 17l2 2 4-4"/></svg>Agent skills for design</div>
+  <h1>Ustoz</h1>
+  <p>A strict design teacher for AI agents.<br>No AI look. No "done" without a check.</p>
+  <div class="grid">
+    <div class="f"><span class="ic y"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Taste rules</div>
+    <div class="f"><span class="ic m"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>Real assets</div>
+    <div class="f"><span class="ic c"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>12-gate check</div>
+    <div class="f"><span class="ic w"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M13 14h4"/></svg></span>slop-lint</div>
+  </div>
+</div>
+</body></html>
