@@ -31,7 +31,7 @@ Codes in brackets are the `slop_lint.py` rules that catch the pattern automatica
 | Monospace for every small label | Monospace only for code, IDs, hashes, tabular numbers. |
 | Body lines longer than 80 characters | 60 to 75 characters, balanced headings, pretty paragraphs. |
 | Arrow characters glued to link or button text `[dash-arrow]` | An SVG arrow icon with `aria-hidden`, or no arrow. |
-| Text smaller than 12 px `[tiny-text]`, more sizes than the scale `[type-scale]` | A scale of 6 to 8 steps; at most 4 sizes on one screen. |
+| Text smaller than 12 px `[tiny-text]`, more sizes than the scale `[type-scale]` | A scale of 6 to 8 steps; at most 5 sizes on one screen. |
 
 ## C. Layout
 

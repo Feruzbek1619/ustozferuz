@@ -96,7 +96,34 @@ LINE_RULES: list[tuple[str, str, re.Pattern, str]] = [
     ("lorem", "ERROR", re.compile(r"lorem ipsum", re.IGNORECASE), "placeholder text"),
     ("headline-accent", "ERROR", re.compile(r"<h[1-3][^>]*>[^<]*\S[^<]*<(span|em|i|strong)\b[^>]*(class|style)\s*="),
      "one word of a headline styled differently"),
+    ("ai-cliche-icon", "WARN",
+     re.compile(r"\b(Sparkles?|WandSparkles|Wand2?|MagicWand|AutoAwesome|AutoFixHigh|IconSparkles|Magicpen|MagicStar)\b"),
+     "AI-cliche icon (sparkles, magic wand); pick an icon that names the action"),
+    ("letter-logo", "WARN", re.compile(r">\s*(IG|TG|FB|YT|TT|VK|IN|WA|X)\s*<"),
+     "social network written as letters; use the real brand logo"),
+    ("placeholder-image", "ERROR",
+     re.compile(r"(placehold\.co|placeholder\.com|via\.placeholder|dummyimage\.com|picsum\.photos|source\.unsplash\.com|placekitten|fakeimg\.pl)"),
+     "placeholder image service; use real photos or the project's assets"),
+    ("hover-only-action", "WARN", re.compile(r"\bopacity-0\b[^\"'`]*\bgroup-hover:opacity-100\b|\bgroup-hover:opacity-100\b[^\"'`]*\bopacity-0\b"),
+     "actions visible only on hover; touch users and scanners never see them"),
+    ("heavy-shadow", "WARN", re.compile(r"\bshadow-(xl|2xl)\b|box-shadow:[^;]*\b([4-9]\d|\d{3})px\s+-?\d"),
+     "heavy resting shadow; use a border or the lowest elevation step"),
 ]
+
+ICON_LIBS = {
+    "lucide": re.compile(r"from\s+['\"](lucide-react|lucide-vue-next|lucide-svelte|lucide)['\"]"),
+    "heroicons": re.compile(r"from\s+['\"]@heroicons/"),
+    "material": re.compile(r"from\s+['\"]@mui/icons-material|material-symbols|material-icons|Icons\.[a-z_]+\b"),
+    "font-awesome": re.compile(r"@fortawesome/|\bfa-solid\b|\bfa-regular\b|class=[\"'][^\"']*\bfa fa-"),
+    "react-icons": re.compile(r"from\s+['\"]react-icons/"),
+    "phosphor": re.compile(r"from\s+['\"](@phosphor-icons/|phosphor-react)"),
+    "tabler": re.compile(r"from\s+['\"]@tabler/icons"),
+    "iconsax": re.compile(r"from\s+['\"](iconsax-react|iconsax-reactjs|iconsax-flutter)['\"]|\bIconsax\.\w+"),
+    "feather": re.compile(r"from\s+['\"](react-feather|feather-icons)['\"]"),
+    "remix": re.compile(r"\bri-[a-z0-9-]+-(line|fill)\b|from\s+['\"]@remixicon/"),
+}
+FONT_FAMILY_RE = re.compile(r"font-family:\s*['\"]?([A-Za-z][\w ]+?)['\"]?\s*[,;}]|fontFamily:\s*['\"]([A-Za-z][\w ]+?)['\"]")
+GENERIC_FONTS = {"inherit", "sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif", "ui-monospace", "var", "initial"}
 
 
 def check_text(path: str, text: str) -> list[Finding]:
@@ -137,6 +164,14 @@ def check_text(path: str, text: str) -> list[Finding]:
             if size < 12:
                 add("ERROR", "tiny-text", f"text size {size:g} px is below 12")
 
+    libs = sorted(name for name, rx in ICON_LIBS.items() if rx.search(text))
+    if len(libs) > 1:
+        out.append(Finding(path, 1, "ERROR", "icon-mix", f"icons from several sets ({', '.join(libs)}); one set per product"))
+    families = {(a or b).strip().lower() for a, b in FONT_FAMILY_RE.findall(text)} - GENERIC_FONTS
+    if len(families) > 2:
+        out.append(Finding(path, 1, "WARN", "font-mix",
+                           f"{len(families)} font families in one file ({', '.join(sorted(families))}); keep 1 or 2"))
+
     low = text.lower()
     if "#f4f1ea" in low and "#d97757" in low:
         out.append(Finding(path, 1, "WARN", "default-combo", "cream #F4F1EA with terracotta #D97757 is a known model default"))
@@ -160,6 +195,7 @@ def iter_files(paths: list[str]):
 
 def lint(paths: list[str]) -> list[Finding]:
     findings: list[Finding] = []
+    used: dict[str, str] = {}
     for path in iter_files(paths):
         try:
             with open(path, encoding="utf-8") as fh:
@@ -167,6 +203,14 @@ def lint(paths: list[str]) -> list[Finding]:
         except (UnicodeDecodeError, OSError):
             continue
         findings += check_text(path, text)
+        for name, rx in ICON_LIBS.items():
+            if rx.search(text):
+                used.setdefault(name, path)
+    if len(used) > 1 and not any(f.code == "icon-mix" for f in findings):
+        first = sorted(used.items())
+        findings.append(Finding(first[0][1], 1, "ERROR", "icon-mix",
+                                "icons from several sets across the project: "
+                                + ", ".join(f"{n} ({p})" for n, p in first) + "; one set per product"))
     return findings
 
 
@@ -175,7 +219,8 @@ def all_codes() -> list[tuple[str, str, str]]:
              ("unicode-icon", "ERROR", "Unicode symbol as an icon")]
     rules += [(c, lvl, msg) for c, lvl, _, msg in LINE_RULES]
     rules += [("off-grid", "WARN", "arbitrary spacing off the 4 px grid"), ("tiny-text", "ERROR", "text below 12 px"),
-              ("default-combo", "WARN", "cream and terracotta model default"), ("type-scale", "WARN", "more than 8 font sizes")]
+              ("default-combo", "WARN", "cream and terracotta model default"), ("type-scale", "WARN", "more than 8 font sizes"),
+              ("icon-mix", "ERROR", "icons from more than one icon set"), ("font-mix", "WARN", "more than 2 font families")]
     seen, out = set(), []
     for r in rules:
         if r[0] not in seen:
@@ -194,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.list_rules:
         for code, level, msg in all_codes():
-            print(f"{level:5} {code:16} {msg}")
+            print(f"{level:5} {code:18} {msg}")
         return 0
 
     findings = lint(args.paths)

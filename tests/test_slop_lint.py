@@ -80,7 +80,34 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(sl.check_text("a.tsx", "<button>OK</button> {/* slop-lint: ignore, system dialog */}"), [])
 
 
+    def test_assets_and_icons(self):
+        self.assertIn("ai-cliche-icon", codes('import { Sparkles } from "lucide-react";'))
+        self.assertNotIn("ai-cliche-icon", codes('import { Send } from "lucide-react";'))
+        self.assertIn("letter-logo", codes('<a href="https://t.me/x">TG</a>'))
+        self.assertIn("placeholder-image", codes('<img src="https://picsum.photos/400/300">'))
+        self.assertNotIn("placeholder-image", codes('<img src="/img/hall.jpg">'))
+        self.assertIn("icon-mix", codes('import { Send } from "lucide-react";\nimport { HomeIcon } from "@heroicons/react/24/outline";'))
+        self.assertNotIn("icon-mix", codes('import { Send, Home } from "lucide-react";'))
+
+    def test_hover_shadow_fonts(self):
+        self.assertIn("hover-only-action", codes('<div className="opacity-0 group-hover:opacity-100">'))
+        self.assertIn("heavy-shadow", codes('<div className="rounded-xl shadow-2xl">'))
+        self.assertNotIn("heavy-shadow", codes('<div className="rounded-xl shadow-sm">'))
+        css = "h1{font-family:'Playfair Display',serif}\np{font-family:Inter,sans-serif}\ncode{font-family:'Fira Code',monospace}"
+        self.assertIn("font-mix", codes(css, "a.css"))
+        self.assertNotIn("font-mix", codes("h1{font-family:Onest,sans-serif}\np{font-family:Inter,sans-serif}", "a.css"))
+
+
 class CliTest(unittest.TestCase):
+    def test_icon_mix_across_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "a.tsx").write_text('import { Send } from "lucide-react";\n', encoding="utf-8")
+            (root / "b.tsx").write_text('import { HomeIcon } from "@heroicons/react/24/solid";\n', encoding="utf-8")
+            found = [f for f in sl.lint([d]) if f.code == "icon-mix"]
+            self.assertEqual(len(found), 1)
+            self.assertIn("lucide", found[0].message)
+
     def test_walk_skips_node_modules_and_json_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
