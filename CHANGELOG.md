@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `design-taste/references/owner-feedback.md`: a "Share a correction you keep repeating" section inviting contributors to add a generic row, with two contributor rows for identical card rows and a coloured word in a headline.
+
 ## 0.1.0 - 2026-12-12
 
 - Skills: `design-taste`, `visual-assets`, `web-and-dashboards`, `agent-verification`, `studio-workflow`.
