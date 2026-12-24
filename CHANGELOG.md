@@ -7,3 +7,4 @@
 - `slop_lint.py`: 29 rules for AI-slop patterns in HTML, CSS, JS, TS, JSX, TSX, Vue, Svelte, Astro and Dart, including a project-wide icon-set check; text and JSON output.
 - Prompt templates and an asset pipeline for image models.
 - Before and after example with screenshots, tests, CI, plugin manifests, acknowledgments.
+- Russian translation of the `design-taste` skill in `skills/design-taste/SKILL.ru.md`.
