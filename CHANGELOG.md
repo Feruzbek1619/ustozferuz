@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `slop-lint` warns about nested cards in HTML, JSX, TSX, Vue and Svelte. It checks static `card` and `*-card` classes.
+
 - Russian translation of the `design-taste` skill in `skills/design-taste/SKILL.ru.md`.
 - `design-taste/references/owner-feedback.md`: a "Share a correction you keep repeating" section inviting contributors to add a generic row, with two contributor rows for identical card rows and a coloured word in a headline.
 
