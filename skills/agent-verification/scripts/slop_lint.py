@@ -14,6 +14,7 @@ import os
 import re
 import sys
 from dataclasses import asdict, dataclass
+from html.parser import HTMLParser
 
 EXTENSIONS = {".html", ".htm", ".css", ".scss", ".sass", ".less", ".js", ".mjs", ".ts", ".jsx", ".tsx",
               ".vue", ".svelte", ".astro", ".dart"}
@@ -126,16 +127,48 @@ FONT_FAMILY_RE = re.compile(r"font-family:\s*['\"]?([A-Za-z][\w ]+?)['\"]?\s*[,;
 GENERIC_FONTS = {"inherit", "sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif", "ui-monospace", "var", "initial"}
 
 
+class CardParser(HTMLParser):
+    """Track static class names through wrappers without treating card parts as cards."""
+
+    VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self):
+        super().__init__()
+        self.stack: list[tuple[str, bool]] = []
+        self.nested: set[int] = set()
+
+    def handle_starttag(self, tag, attrs):
+        classes = (value for name, value in attrs if name in ("class", "classname") and value)
+        card = any(token == "card" or token.endswith("-card") for value in classes for token in value.split())
+        inside = self.stack[-1][1] if self.stack else False
+        if inside and card:
+            self.nested.add(self.getpos()[0])
+        if tag not in self.VOID:
+            self.stack.append((tag, inside or card))
+
+    def handle_endtag(self, tag):
+        if self.stack and self.stack[-1][0] == tag:
+            self.stack.pop()
+
+
 def check_text(path: str, text: str) -> list[Finding]:
     out: list[Finding] = []
     font_sizes: set[float] = set()
     lines = text.splitlines()
+    nested_cards = set()
+    if os.path.splitext(path)[1].lower() in {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"} and "card" in text:
+        parser = CardParser()
+        parser.feed(text)
+        parser.close()
+        nested_cards = parser.nested
 
     for n, line in enumerate(lines, 1):
         if IGNORE_MARK in line:
             continue
         add = lambda level, code, msg: out.append(Finding(path, n, level, code, msg))
 
+        if n in nested_cards:
+            add("WARN", "card-in-card", "card inside another card, group content with spacing and a heading")
         if EMOJI_RE.search(line):
             add("ERROR", "emoji", "emoji in UI code; use an SVG icon")
         if DASH_ARROW_RE.search(line):
@@ -218,7 +251,8 @@ def all_codes() -> list[tuple[str, str, str]]:
     rules = [("emoji", "ERROR", "emoji in UI code"), ("dash-arrow", "ERROR", "em or en dash, Unicode arrow"),
              ("unicode-icon", "ERROR", "Unicode symbol as an icon")]
     rules += [(c, lvl, msg) for c, lvl, _, msg in LINE_RULES]
-    rules += [("off-grid", "WARN", "arbitrary spacing off the 4 px grid"), ("tiny-text", "ERROR", "text below 12 px"),
+    rules += [("card-in-card", "WARN", "card inside another card"),
+              ("off-grid", "WARN", "arbitrary spacing off the 4 px grid"), ("tiny-text", "ERROR", "text below 12 px"),
               ("default-combo", "WARN", "cream and terracotta model default"), ("type-scale", "WARN", "more than 8 font sizes"),
               ("icon-mix", "ERROR", "icons from more than one icon set"), ("font-mix", "WARN", "more than 2 font families")]
     seen, out = set(), []

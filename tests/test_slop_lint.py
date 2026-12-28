@@ -79,6 +79,23 @@ class RulesTest(unittest.TestCase):
     def test_ignore_marker(self):
         self.assertEqual(sl.check_text("a.tsx", "<button>OK</button> {/* slop-lint: ignore, system dialog */}"), [])
 
+    def test_nested_cards_warn_on_the_inner_card(self):
+        for ext in ("html", "jsx", "tsx", "vue", "svelte"):
+            with self.subTest(ext=ext):
+                attr = "className" if ext in ("jsx", "tsx") else "class"
+                markup = (f'<article {attr}="card raised">\n<section>\n'
+                          f'<div {attr}="price-card">Total</div></section></article>')
+                found = sl.check_text("view." + ext, markup)
+                self.assertEqual([(f.code, f.level, f.line) for f in found], [("card-in-card", "WARN", 3)])
+        self.assertIn(("card-in-card", "WARN"), [(c, level) for c, level, _ in sl.all_codes()])
+
+    def test_card_parts_and_siblings_do_not_warn(self):
+        markup = ('<div class="cards"><div class="card"><img><h2 class="card-title">Total</h2></div>'
+                  '<div class="card"><span class="discard">Clear</span></div></div>')
+        self.assertNotIn("card-in-card", codes(markup, "x.html"))
+        self.assertNotIn("card-in-card", codes('<Box className="card" /><Box className="card" />'))
+        self.assertNotIn("card-in-card", codes('<div class="card"><div class="card"></div></div> <!-- slop-lint: ignore -->'))
+
 
     def test_assets_and_icons(self):
         self.assertIn("ai-cliche-icon", codes('import { Sparkles } from "lucide-react";'))
