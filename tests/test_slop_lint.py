@@ -117,6 +117,18 @@ class RulesTest(unittest.TestCase):
         plain = "<ul>" + "".join(f"<li>Item {n}</li>" for n in range(5)) + "</ul>"
         self.assertNotIn("icon-every-row", codes(plain, "a.html"))
 
+    def test_icon_every_row_ignores_checkbox_avatar_user_and_disabled_show_icon(self):
+        checkbox_rows = "".join(f"  <li><Checkbox /> Task {n}</li>\n" for n in range(5))
+        self.assertNotIn("icon-every-row", codes(f"<ul>\n{checkbox_rows}</ul>\n"))
+        avatar_rows = "".join(f"  <li><Avatar /> Member {n}</li>\n" for n in range(5))
+        self.assertNotIn("icon-every-row", codes(f"<ul>\n{avatar_rows}</ul>\n"))
+        user_rows = "".join(f"  <li><UserCard /> Member {n}</li>\n" for n in range(5))
+        self.assertNotIn("icon-every-row", codes(f"<ul>\n{user_rows}</ul>\n"))
+        disabled_icon_rows = "".join(
+            f'  <FeatureRow showIcon={{false}} title="Item {n}" />\n' for n in range(5)
+        )
+        self.assertNotIn("icon-every-row", codes(f"<div>\n{disabled_icon_rows}</div>\n"))
+
 
 class CliTest(unittest.TestCase):
     def test_icon_mix_across_files(self):

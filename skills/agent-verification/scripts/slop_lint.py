@@ -165,7 +165,16 @@ def _starts_with_icon(fragment: str, icon_names: set[str]) -> bool:
             return True
         if tag in icon_names or "icon" in low:
             return True
-        if tag[0].isupper() and self_closing and not re.search(r"\b(src|alt)\s*=|avatar|photo|image|thumb|logo", attrs, re.IGNORECASE):
+        if (
+            tag[0].isupper()
+            and self_closing
+            and not re.search(
+                r"checkbox|radio|switch|toggle|input|avatar|user|profile|photo|image|img|thumb|logo|badge|chip|divider|separator|spinner|loader|skeleton",
+                tag,
+                re.IGNORECASE,
+            )
+            and not re.search(r"\b(src|alt)\s*=|avatar|photo|image|thumb|logo", attrs, re.IGNORECASE)
+        ):
             return True
         if low in ("span", "div"):
             s = s[m.end():].lstrip()
@@ -177,6 +186,21 @@ def _starts_with_icon(fragment: str, icon_names: set[str]) -> bool:
 def _same_block(text: str, start: int, end: int) -> bool:
     gap = text[start:end]
     return re.fullmatch(r"(?:\s|\{/\*.*?\*/\})*", gap, re.DOTALL) is not None
+
+
+def _has_active_icon_prop(attrs: str) -> bool:
+    for pm in re.finditer(
+        r"""(?i)\b([a-z0-9_-]*icon[a-z0-9_-]*)\s*=\s*(\{[^}]*\}|"[^"]*"|'[^']*'|[^\s/>]+)""" ,
+        attrs,
+    ):
+        prop_name = pm.group(1).lower()
+        val = pm.group(2).strip().strip("{}\"' ").lower()
+        if prop_name.startswith(("hide", "no", "disable")):
+            continue
+        if val in ("false", "null", "undefined", "none", "0", ""):
+            continue
+        return True
+    return False
 
 
 def _icon_every_row_findings(path: str, text: str, lines: list[str]) -> list[Finding]:
@@ -216,7 +240,7 @@ def _icon_every_row_findings(path: str, text: str, lines: list[str]) -> list[Fin
                     continue
                 inner = text[m.end():m.end() + close.start()]
                 end = m.end() + close.end()
-            has_icon_prop = re.search(r"(?i)[a-z0-9_-]*icon[a-z0-9_-]*\s*=", m.group(1)) is not None
+            has_icon_prop = _has_active_icon_prop(m.group(1))
             occ.append((m.start(), end, has_icon_prop or _starts_with_icon(inner, icon_names)))
         run: list[tuple[int, int, bool]] = []
         runs: list[list[tuple[int, int, bool]]] = []
