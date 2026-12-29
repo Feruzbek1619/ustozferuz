@@ -73,7 +73,7 @@ FAIL: 20 error(s), 4 warning(s)
 ```
 
 - Reads HTML, CSS, SCSS, JS, TS, JSX, TSX, Vue, Svelte, Astro and Dart. Skips `node_modules`, `dist`, `build`.
-- 29 rules: emoji and Unicode icons, em dashes and arrows, purple gradients (Tailwind classes and real hex hues), gradient text, a styled word in a headline, glass and blobs, `transition: all`, bounce easing, magic z-index, raw hex, off-grid pixels, text under 12 px, too many type sizes, more than two font families, icons mixed from several sets (across the whole project), sparkle and magic-wand icons, social networks written as letters, placeholder image services, actions visible only on hover, heavy resting shadows, "Submit" and "OK" buttons, "Oops", marketing filler, lorem ipsum. Run `--list-rules`.
+- 30 rules: emoji and Unicode icons, em dashes and arrows, purple gradients (Tailwind classes and real hex hues), gradient text, a styled word in a headline, glass and blobs, `transition: all`, bounce easing, magic z-index, raw hex, off-grid pixels, text under 12 px, too many type sizes, more than two font families, icons mixed from several sets (across the whole project), an icon at the start of every row in a list of five or more, sparkle and magic-wand icons, social networks written as letters, placeholder image services, actions visible only on hover, heavy resting shadows, "Submit" and "OK" buttons, "Oops", marketing filler, lorem ipsum. Run `--list-rules`.
 - `--format json` for CI and other agents, `--strict` to fail on warnings, `slop-lint: ignore` on a line to keep a pattern on purpose.
 - Python 3.11+, standard library only, MIT.
 
@@ -99,7 +99,7 @@ Use it in CI:
 
 ## Roadmap
 
-- [ ] More slop-lint rules: cards inside cards, identical card rows, an icon on every list row
+- [ ] More slop-lint rules: cards inside cards, identical card rows
 - [ ] A GitHub Action wrapper for slop-lint
 - [ ] Screenshot-based checks: edge spacing, clipped text
 - [ ] Skill translations into Russian and Uzbek

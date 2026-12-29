@@ -97,6 +97,38 @@ class RulesTest(unittest.TestCase):
         self.assertIn("font-mix", codes(css, "a.css"))
         self.assertNotIn("font-mix", codes("h1{font-family:Onest,sans-serif}\np{font-family:Inter,sans-serif}", "a.css"))
 
+    def test_icon_every_row_warns_when_every_row_starts_with_icon(self):
+        svg = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        rows = "".join(f"  <li>{svg} Item {n}</li>\n" for n in range(5))
+        self.assertIn("icon-every-row", codes(f"<ul>\n{rows}</ul>\n", "a.html"))
+        icons = ["CheckIcon", "StarIcon", "SendIcon", "HomeIcon", "CalendarIcon"]
+        jsx_rows = "".join(f"  <li><{name} /> Item {n}</li>\n" for n, name in enumerate(icons))
+        self.assertIn("icon-every-row", codes(f"<ul>\n{jsx_rows}</ul>\n"))
+        comp_rows = "".join(f'  <FeatureRow icon={{Check}} title="Item {n}" />\n' for n in range(5))
+        self.assertIn("icon-every-row", codes(f"<div>\n{comp_rows}</div>\n"))
+
+    def test_icon_every_row_passes_mixed_short_and_plain_lists(self):
+        svg = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        mixed = (f"<ul><li>{svg} One</li><li>{svg} Two</li>"
+                 "<li>Three</li><li>Four</li><li>Five</li></ul>")
+        self.assertNotIn("icon-every-row", codes(mixed, "a.html"))
+        short = "<ul>" + "".join(f"<li>{svg} Item {n}</li>" for n in range(4)) + "</ul>"
+        self.assertNotIn("icon-every-row", codes(short, "a.html"))
+        plain = "<ul>" + "".join(f"<li>Item {n}</li>" for n in range(5)) + "</ul>"
+        self.assertNotIn("icon-every-row", codes(plain, "a.html"))
+
+    def test_icon_every_row_ignores_checkbox_avatar_user_and_disabled_show_icon(self):
+        checkbox_rows = "".join(f"  <li><Checkbox /> Task {n}</li>\n" for n in range(5))
+        self.assertNotIn("icon-every-row", codes(f"<ul>\n{checkbox_rows}</ul>\n"))
+        avatar_rows = "".join(f"  <li><Avatar /> Member {n}</li>\n" for n in range(5))
+        self.assertNotIn("icon-every-row", codes(f"<ul>\n{avatar_rows}</ul>\n"))
+        user_rows = "".join(f"  <li><UserCard /> Member {n}</li>\n" for n in range(5))
+        self.assertNotIn("icon-every-row", codes(f"<ul>\n{user_rows}</ul>\n"))
+        disabled_icon_rows = "".join(
+            f'  <FeatureRow showIcon={{false}} title="Item {n}" />\n' for n in range(5)
+        )
+        self.assertNotIn("icon-every-row", codes(f"<div>\n{disabled_icon_rows}</div>\n"))
+
 
 class CliTest(unittest.TestCase):
     def test_icon_mix_across_files(self):
